@@ -1,10 +1,27 @@
 // src/services/api.js
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || (
+  import.meta.env.DEV
+    ? 'http://localhost:5000/api'
+    : 'https://prime-casa-backend.onrender.com/api'
+);
 
 const handleResponse = async (response) => {
-  const data = await response.json();
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('json')) {
+    throw new Error(
+      `The server returned an unexpected response (${response.status}). Check that the API URL points to the backend.`
+    );
+  }
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(`The server returned invalid JSON (${response.status}).`);
+  }
+
   if (!response.ok) {
-    throw new Error(data.error || data.message || 'Something went wrong');
+    throw new Error(data.error || data.message || `Request failed (${response.status}).`);
   }
   return data;
 };
