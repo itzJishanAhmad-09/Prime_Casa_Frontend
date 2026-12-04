@@ -1,5 +1,10 @@
 // src/services/api.js
-const API_URL = import.meta.env.VITE_API_URL || (
+const configuredApiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, '');
+const API_BASE_URL = configuredApiUrl && !/\/api$/i.test(configuredApiUrl)
+  ? `${configuredApiUrl}/api`
+  : configuredApiUrl;
+
+const API_URL = API_BASE_URL || (
   import.meta.env.DEV
     ? 'http://localhost:5000/api'
     : 'https://prime-casa-backend.onrender.com/api'
