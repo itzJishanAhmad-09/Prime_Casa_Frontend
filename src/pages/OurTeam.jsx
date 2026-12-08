@@ -33,6 +33,14 @@ const LEADERS = [
     desc: 'Sajal Gupta is a B. A. Economics graduate with 4 years of business ownership experience and 3 years in real estate. He combines economic understanding with practical market exposure to deliver strategic, client-focused solutions in business and property.',
   },
   {
+    name: 'Mr. ABHISHEK PATHAK',
+    role: 'Senior Sales Manager',
+    img: '/assets/images/Abhishek_Pathak.webp',
+    highlight:
+      'MBA graduate with 5 years of experience in the real estate industry, bringing strong market knowledge and client relationship skills.',
+    desc: 'Abhishek Pathak is an MBA graduate from Bareilly with 5 years of experience in the real estate industry. He combines strong market understanding, sales expertise, and client relationship management to deliver strategic, customer-focused real estate solutions.',
+  },
+  {
     name: 'Mr. RONIT VARSHNEY',
     role: 'Senior Sales Manager',
     img: '/assets/images/Ronit_Varshney.webp',
