@@ -5,7 +5,6 @@ import Seo from '../components/Seo';
 import Blog from '../components/Blog';
 import { news } from '../data/news';
 import {
-  IconArrowRight,
   IconHomeSearch,
   IconHome,
   IconHomeCheck,
@@ -14,21 +13,6 @@ import {
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
 /* ------------------------------------------------------------------ */
-
-const OFFERINGS = [
-  {
-    title: 'Real Estate Investment',
-    desc: 'We offer a wide range of real estate services designed to meet the needs of buyers, sellers, investors, and renters alike. Whether you’re purchasing your first home, looking for an investment, or selling your existing property, our team of experienced professionals is here to provide expert guidance and ensure a seamless experience from start to finish.',
-  },
-  {
-    title: 'Mutual Funds',
-    desc: 'We specialize in providing expert mutual fund investment management designed to optimize wealth growth through diversified and carefully managed portfolios. Our experienced team delivers tailored investment solutions, ensuring alignment with your unique financial goals and objectives.',
-  },
-  {
-    title: 'Insurance',
-    desc: 'We understand that insurance is more than just a policy—it’s a critical component of your financial security and peace of mind. Our expert team is here to provide you with personalized advice and comprehensive coverage options to meet your unique needs.',
-  },
-];
 
 const DREAM_STEPS = [
   {
@@ -157,41 +141,6 @@ const ServicePage = () => {
                 </React.Fragment>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* 3 · WHAT WE OFFER                                             */}
-      {/* ============================================================ */}
-      <section className="sp-offerings">
-        <div className="sp-offerings-inner">
-          <header className="sp-offerings-header" data-reveal>
-            <span className="sp-eyebrow" style={{ color: 'var(--red)', justifyContent: 'center' }}>
-              <span className="sp-eyebrow-line" aria-hidden="true" />
-              <span>OUR SERVICES</span>
-            </span>
-            <h2 className="sp-offerings-title" data-reveal data-reveal-delay="1">
-              What We Offer?
-            </h2>
-          </header>
-
-          <div className="sp-offerings-grid">
-            {OFFERINGS.map((item, idx) => (
-              <article
-                className="sp-offering-card"
-                key={item.title}
-                data-reveal
-                data-reveal-delay={String(idx + 1)}
-              >
-                <h3 className="sp-offering-title">{item.title}</h3>
-                <p className="sp-offering-desc">{item.desc}</p>
-                <Link to="/contact" className="sp-offering-btn">
-                  <span>Know More</span>
-                  <IconArrowRight size={16} />
-                </Link>
-              </article>
-            ))}
           </div>
         </div>
       </section>
